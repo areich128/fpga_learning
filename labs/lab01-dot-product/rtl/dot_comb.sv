@@ -7,8 +7,6 @@ module dot_comb (
   // TODO 1: Declare the four products and the two pair sums. For each level, work out the
   //         largest value first, then choose the width. Record it in WORKSHEET.md.
 
-  always_comb begin
-    // TODO 2: Form the products, add them in pairs, then add the pairs.
-    y = '0;
-  end
+  // TODO 2: Form the products, add them in pairs, then add the pairs.
+  assign y = '0;
 endmodule

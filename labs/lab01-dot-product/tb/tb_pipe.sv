@@ -10,9 +10,9 @@ module tb_pipe;
   always #5 clk = !clk;
 
   // What must be in flight: [0] was sampled at the latest edge, [2] is due at the output.
-  logic exp_valid [3] = '{0, 0, 0};
-  int   exp_y     [3] = '{0, 0, 0};
-  int   accepted = 0, returned = 0, discarded = 0;
+  logic [2:0] exp_valid = '0;
+  int         exp_y [3];
+  int         accepted = 0, returned = 0, discarded = 0;
 
   // Drives one cycle, then checks the values after its rising edge.
   task automatic cycle(input logic r, input logic v, input logic [3:0][7:0] va, input logic [3:0][7:0] vb);
@@ -30,7 +30,7 @@ module tb_pipe;
     exp_y[0]     = reference(va, vb);
     if (v && !r) accepted++;
     if (r) for (int i = 0; i < 3; i++) begin
-      if (exp_valid[i] && !(i == 0)) discarded++;
+      if (exp_valid[i] && i > 0) discarded++;
       exp_valid[i] = 0;
     end
 

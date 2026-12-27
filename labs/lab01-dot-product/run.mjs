@@ -1,7 +1,9 @@
 // Compiles and runs the testbenches with Icarus Verilog. Usage: node run.mjs [test...] [options]
 import { spawnSync } from 'node:child_process'
+import console from 'node:console'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 // Each test and the designs it needs. The first three run by default.

@@ -111,6 +111,6 @@ synthesis is only an estimate, because routes do not exist yet. Compare architec
 
 ## Limitations
 
-- Tested with Icarus Verilog only. The reference RTL also passes Verilator's lint, but these testbenches have not been
+- Tested with Icarus Verilog 12 and 14 only. The reference RTL also passes Verilator's lint, but these testbenches have not been
   run in Verilator or in Vivado's simulator.
 - Simulation here has no gate or routing delays. It shows function and cycle timing, and says nothing about clock speed.

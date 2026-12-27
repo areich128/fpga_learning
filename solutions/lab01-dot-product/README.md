@@ -3,7 +3,8 @@
 Try the [lab](../../labs/lab01-dot-product/README.md) first. To test these designs, run
 `node run.mjs comb pipe serial compare --solution` in the lab directory.
 
-**Evidence:** simulated with Icarus Verilog 14.0 (devel, s20260301-1786). Resource counts were synthesized with Yosys
+**Evidence:** simulated with Icarus Verilog 14.0 (devel, s20260301-1786), and by CI on
+Ubuntu’s Icarus Verilog 12. Resource counts were synthesized with Yosys
 0.72+141. Nothing here was placed, routed or tested on hardware, and Vivado was not run.
 
 ## Widths

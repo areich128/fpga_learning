@@ -7,13 +7,11 @@ module dot_comb (
   logic [3:0][15:0] p;         // 255 * 255 =  65025, needs 16 bits
   logic [16:0]      s01, s23;  //             130050, needs 17 bits
                                //             260100, needs 18 bits
-  always_comb begin
-    p[0] = a[0] * b[0];
-    p[1] = a[1] * b[1];
-    p[2] = a[2] * b[2];
-    p[3] = a[3] * b[3];
-    s01  = p[0] + p[1];
-    s23  = p[2] + p[3];
-    y    = s01 + s23;
-  end
+  assign p[0] = a[0] * b[0];
+  assign p[1] = a[1] * b[1];
+  assign p[2] = a[2] * b[2];
+  assign p[3] = a[3] * b[3];
+  assign s01  = p[0] + p[1];
+  assign s23  = p[2] + p[3];
+  assign y    = s01 + s23;
 endmodule
