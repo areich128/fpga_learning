@@ -32,6 +32,11 @@ On Node 21, `npm ci` prints `EBADENGINE` warnings; they do not stop the install.
 | `npm run test:unit` | Logic tests only |
 | `npm run preview` | Serve the build under `/fpga_learning/`, as GitHub Pages would |
 
+## Labs
+
+Labs run on your own computer and do not need the website. Lab 01 needs Node.js and Icarus Verilog; see its
+[instructions](labs/lab01-dot-product/README.md).
+
 ## Deploy
 
 Deployment is manual. In the repository settings, set **Pages → Source** to **GitHub Actions**, then run the

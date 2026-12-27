@@ -62,6 +62,7 @@ The original sunburst-design.com links now redirect to this library, which lists
 |---|---|---|---|
 | VERILATOR | [Verilator User's Guide](https://verilator.org/guide/latest/) | Latest (5.055 development docs) | Choose when a lab adopts the tool |
 | ICARUS | [Icarus Verilog documentation](https://steveicarus.github.io/iverilog/) | Latest | [Icarus Verilog Usage](https://steveicarus.github.io/iverilog/usage/index.html) |
+| YOSYS | [Yosys documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/) | Latest; 0.72+141 used for Lab 01 | `synth_xilinx` command reference |
 | COCOTB | [cocotb documentation](https://docs.cocotb.org/en/stable/) | Stable | Choose when Module 4 is written |
 | SBY | [YosysHQ SBY documentation](https://symbiyosys.readthedocs.io/en/latest/) | Latest | Choose when Module 4 is written |
 | EDAPLAY | [EDA Playground](https://www.edaplayground.com/) and its [documentation](https://eda-playground.readthedocs.io/en/latest/) | Web service | External HDL simulation in a browser |
