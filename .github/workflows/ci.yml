@@ -20,3 +20,14 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+  rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: node labs/lab01-dot-product/run.mjs comb pipe serial compare trace --solution
+      # The website's model is tested against this recording, so it must match the RTL.
+      - run: diff tests/fixtures/dot-product-trace.txt labs/lab01-dot-product/build/trace.txt
