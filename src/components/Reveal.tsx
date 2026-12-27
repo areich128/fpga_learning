@@ -7,7 +7,7 @@ export function Hints({ children }: { children: ReactNode }) {
   const hints = Children.toArray(children).filter(isValidElement)
   const [shown, setShown] = useState(0)
   return (
-    <section className="panel" aria-label="Hints">
+    <div className="panel" role="group" aria-label="Hints">
       <ol aria-live="polite">
         {hints.slice(0, shown).map((hint, i) => (
           <li key={i}>{hint}</li>
@@ -16,19 +16,19 @@ export function Hints({ children }: { children: ReactNode }) {
       <button type="button" disabled={shown === hints.length} onClick={() => setShown(shown + 1)}>
         {shown === hints.length ? 'All hints shown' : `Show hint ${shown + 1} of ${hints.length}`}
       </button>
-    </section>
+    </div>
   )
 }
 
 export function Solution({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
-    <section className="panel" aria-label="Solution">
+    <div className="panel" role="group" aria-label="Solution">
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? 'Hide solution' : 'Show solution'}
       </button>
       {!open && <span className="meta"> Try it yourself first.</span>}
       {open && <div>{children}</div>}
-    </section>
+    </div>
   )
 }

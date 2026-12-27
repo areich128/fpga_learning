@@ -16,7 +16,7 @@ export function PredictionWorksheet({ id, prompts, children }: Props) {
   const ready = prompts.every((p) => value(p.id).trim() !== '')
 
   return (
-    <section className="panel" aria-label="Prediction worksheet">
+    <div className="panel" role="group" aria-label="Prediction worksheet">
       <p className="panel-title">Predict first</p>
       {prompts.map((p) => (
         <p key={p.id}>
@@ -37,6 +37,6 @@ export function PredictionWorksheet({ id, prompts, children }: Props) {
       </button>
       {!ready && <p className="meta">Write a prediction for every question to unlock the comparison.</p>}
       {compared && ready && <div>{children}</div>}
-    </section>
+    </div>
   )
 }

@@ -20,10 +20,16 @@ In MDX, leave a blank line inside a tag for its contents to be read as Markdown.
 | `Callout` | `kind?: 'note' \| 'mistake' \| 'assumption'`; children | – |
 | `Waveform` | `title`, `signals: { name, values, type?: 'bit' \| 'bus' }[]` | – |
 | `BlockDiagram` | `title`, `description`, `blocks: { id, label, x, y }[]`, `wires: { from, to, label? }[]` | – |
-| `RegisterDemo` | None | No |
+| `RegisterDemo`, `LutDemo`, `FabricDemo`, `ThroughputDemo`, `PipelineDemo`, `StageDelayDemo`, `DotProductDemo` | None | No |
 
 `ClockControls` (`edge`, `maxEdges`, `onStep`, `onRestart`) is for building experiments in TSX. See `RegisterDemo.tsx`,
 which pairs it with `clockEdge` and `setInputs` from `src/models/clock.ts`.
+
+`Experiment` (`title`, children) frames an experiment and adds the notice that it is conceptual. `NumberField` reads a
+number within limits, and reports text that is not one.
+
+Each demonstration’s lesson text, with its objective, prediction and explanation, is in `content/experiments/`. Import
+that file into a lesson and pass on the components: `<Lut components={props.components} />`.
 
 ## Writing rules
 

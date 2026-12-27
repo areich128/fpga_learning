@@ -36,7 +36,9 @@ module enabled_register (
 endmodule
 ```
 
-It is not a list of steps. It describes eight flip-flops that all update together at each rising clock edge.
+Evidence: **simulated** with random inputs in Icarus Verilog 14.0. The levels of evidence are explained below.
+
+This is not a list of steps. It describes eight flip-flops that all update together at each rising clock edge.
 
 <Callout kind="mistake">
 Reading `if (en)` as “run this when `en` changes”. The register looks at `en` only at a rising edge of `clk`.

@@ -1,0 +1,33 @@
+**Objective:** explain how a fixed set of stored bits can act as any logic function.
+
+A lookup table (LUT) does not contain AND or OR gates for you to select. It contains memory. The inputs form an address,
+and the output is the bit stored there.
+
+<PredictionWorksheet
+  id="lut"
+  prompts={[
+    { id: 'xor', label: 'Which addresses (0 to 3) must hold a 1 to make XOR?' },
+    { id: 'inputs', label: 'When input A changes, does a stored bit change, or only the address?' },
+    { id: 'count', label: 'How many different functions can a 2-input LUT compute?' },
+  ]}
+>
+
+- XOR is 1 when the inputs differ, so addresses **1 and 2** hold a 1.
+- Only the **address** changes. The stored bits stay as they are.
+- There are 4 stored bits, so $2^4 = 16$ functions. Constants and pass-through count too.
+
+</PredictionWorksheet>
+
+Try each preset and step through all four input combinations. Then make a function that is not in the list, such as NAND.
+Finally, change an input without stepping the clock, and compare O with Q.
+
+<LutDemo />
+
+**What to take away.** On a real device the stored bits are loaded with the configuration and normally stay fixed while the
+circuit runs. Changing them, as you did here, corresponds to reprogramming. Changing A or B is ordinary operation. O is
+combinational, so it follows the inputs. Q is a flip-flop, so it changes only at an edge.
+
+<Callout kind="assumption">
+Two inputs keep the table small. AMD 7 Series LUTs have six inputs and 64 stored bits (UG474, Look-Up Table). The model has
+no delay and no glitches, and shows Q as unknown until the first edge.
+</Callout>

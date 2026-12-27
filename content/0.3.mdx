@@ -1,0 +1,42 @@
+import DotProduct from './experiments/dot-product.mdx'
+import Fabric from './experiments/fabric.mdx'
+import Lut from './experiments/lut.mdx'
+import Pipeline from './experiments/pipeline.mdx'
+import Throughput from './experiments/throughput.mdx'
+
+Five experiments on how FPGAs are built and used. Each stands alone, so you can stop after any of them. The Module 1 lessons
+will explain the ideas in more depth.
+
+For each one, write your prediction before you touch the controls.
+
+## 1. Programmable LUT
+
+<Lut components={props.components} />
+
+## 2. Small routing fabric
+
+<Fabric components={props.components} />
+
+## 3. Throughput and bandwidth
+
+<Throughput components={props.components} />
+
+## 4. Pipeline
+
+<Pipeline components={props.components} />
+
+## 5. Three dot products
+
+<DotProduct components={props.components} />
+
+## Check yourself
+
+<CompetencyCheck
+  id="skills"
+  skills={[
+    { id: 'lut', text: 'Explain why a LUT can compute any function of its inputs' },
+    { id: 'bandwidth', text: 'Decide whether more lanes would speed up a given job' },
+    { id: 'latency', text: 'State the latency and initiation interval of a pipeline from its waveform' },
+    { id: 'choose', text: 'Give a situation in which the slower, resource-shared design is the better choice' },
+  ]}
+/>

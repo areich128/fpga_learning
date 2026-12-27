@@ -1,0 +1,38 @@
+**Objective:** work out whether lanes or bandwidth set the speed of a parallel design.
+
+Adding lanes multiplies the work done per cycle. It also multiplies the data that must arrive and leave.
+
+<PredictionWorksheet
+  id="throughput"
+  prompts={[
+    { id: 'cycles', label: '16 lanes share 1,000 operations. How many cycles does it take to issue them all?', unit: 'cycles' },
+    { id: 'rate', label: '16 lanes at 100 MHz each read 32 bits per cycle. What input rate is that?', unit: 'GB/s' },
+    { id: 'double', label: 'Inputs and outputs share a 6.4 GB/s link. Does going from 16 to 32 lanes help?' },
+  ]}
+>
+
+- 1,000 ÷ 16 = 62.5, and a part-filled cycle still takes a cycle: **63**.
+- 16 × 100 MHz × 32 bits = 51.2 Gbit/s. Dividing by 8 bits per byte gives **6.4 GB/s**. Outputs of 32 bits need another
+  6.4 GB/s.
+- **No.** The job moves 1,000 × 64 bits, and the link carries 512 bits per cycle, so it takes 125 cycles with 16 lanes or 32.
+
+</PredictionWorksheet>
+
+Check your answers. Then set a shared link of 6.4 GB/s, and find the smallest number of lanes that is no slower than 16.
+
+<ThroughputDemo />
+
+<Solution>
+
+Eight lanes. They need 1,000 ÷ 8 = 125 issue cycles, which is exactly what the link can feed. With 16 lanes, half the
+hardware would be waiting at any time.
+
+</Solution>
+
+**What to take away.** Clock frequency alone is not performance: work per cycle and data supply matter as much. Pipeline
+overhead is paid once per job, so it dominates short jobs and hardly matters in long ones.
+
+<Callout kind="assumption">
+GB is decimal: 1 GB/s is 10⁹ bytes per second. The link is assumed to run at its full rate with no gaps, addressing cost or
+refresh. Real memories deliver less. Every lane starts one operation per cycle.
+</Callout>

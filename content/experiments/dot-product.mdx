@@ -1,0 +1,44 @@
+**Objective:** compare three ways to build $y = a_0b_0 + a_1b_1 + a_2b_2 + a_3b_3$ with unsigned 8-bit inputs.
+
+| Property | A: combinational | B: pipelined | C: resource-shared |
+|---|---|---|---|
+| Multipliers | 4 | 4 | 1 |
+| Adders | 3 | 3 | 1, plus an index counter |
+| Vector accepted at edge *n*: result valid after | no clock | edge *n* + 2 | edge *n* + 4 |
+| Edges between acceptances | no clock | 1 | 5 |
+
+A vector is **accepted** at an edge where `in_valid` is 1, `rst` is 0, and the design is ready. B is always ready. C is busy
+while it works, and ignores what it is offered.
+
+<PredictionWorksheet
+  id="dot"
+  prompts={[
+    { id: 'c-next', label: 'A new vector is offered at every edge. C accepts one at edge 1. At which edge does it accept another?' },
+    { id: 'b-count', label: 'In that case, how many results has B produced after edge 11?' },
+    { id: 'width', label: 'What is the largest possible y, and how many bits does it need?' },
+  ]}
+>
+
+- **Edge 6.** Edges 2 to 5 add the four products, so C is ready only for the edge after those. Its interval is 5, not 4.
+- **Nine.** B accepts at every edge from 1, and its results appear after edges 3 to 11. C has produced two.
+- 4 × 255 × 255 = **260,100**, which needs **18 bits**, because $2^{17} = 131{,}072$ is too small.
+
+</PredictionWorksheet>
+
+Leave `in_valid` on and step to edge 11. Then restart, change the vector while C is busy, and check whose operands C uses.
+
+<DotProductDemo />
+
+**What to take away.** All three compute the same function. B spends registers to accept a vector at every edge. C spends
+time to save multipliers, but needs registers to hold its operands. Outside valid cycles, `y` still shows old data or
+partial sums, and the receiver must ignore it.
+
+One `*` in the source is not a promise of one DSP block. Tools may build it from LUTs, combine it with an adder or share
+it, depending on widths, settings and the device.
+
+<Callout kind="assumption">
+B and C follow the cycle convention of Lab 01, and this model is tested against a recorded simulation of that lab’s
+reference designs. The model says nothing about clock speed or physical resources.
+</Callout>
+
+Build all three in SystemVerilog in [Lab 01](https://github.com/areich128/fpga_learning/tree/main/labs/lab01-dot-product).

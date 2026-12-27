@@ -38,6 +38,17 @@ export const modules: Module[] = [
           'Use worksheets, hints, quizzes and checklists, and know which of them are saved',
         ],
       },
+      {
+        id: '0.3',
+        title: 'Architecture experiments',
+        minutes: 75,
+        objectives: [
+          'Configure a lookup table and connect several through limited routing',
+          'Work out whether lanes or bandwidth limit a parallel design',
+          'Tell latency, initiation interval and clock period apart',
+          'Compare three architectures that compute the same dot product',
+        ],
+      },
     ],
   },
   {

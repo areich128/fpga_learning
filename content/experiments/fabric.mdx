@@ -1,0 +1,44 @@
+**Objective:** build a function from several LUTs, using only the routes that exist.
+
+A LUT is useful only if signals can reach it. Here, three 2-input LUTs sit in a fabric with a few fixed switches. `L1.0`
+means input 0 of LUT L1.
+
+<PredictionWorksheet
+  id="fabric"
+  prompts={[
+    { id: 'luts', label: 'How many 2-input LUTs do you need for Y = A XOR B XOR C?' },
+    { id: 'drivers', label: 'What should happen if two switches drive the same pin?' },
+  ]}
+>
+
+- **Two.** One combines A and B, and the other combines that result with C.
+- It is an **error**. If the two sources disagree, there is no correct value for the pin to take. FPGA tools report
+  multiple drivers and do not choose one for you.
+
+</PredictionWorksheet>
+
+1. Build Y = A XOR B XOR C with two LUTs. Check it for several inputs.
+2. Turn on a second switch for a pin that is already driven.
+3. Clear the routes, then make L1 and L2 drive each other.
+
+<FabricDemo />
+
+<Hints>
+  <Hint>L3 is the only LUT with a switch from another LUT on input 0 and a switch from C on input 1.</Hint>
+  <Hint>Let L1 combine A and B, and send its output to L3.</Hint>
+</Hints>
+
+<Solution>
+
+Set L1 and L3 to XOR. Turn on A to L1.0, B to L1.1, L1 to L3.0, C to L3.1, and L3 to Y.
+
+</Solution>
+
+**What to take away.** A free LUT does not help if no route reaches it, so counting LUTs does not tell you whether a design
+will fit or how fast it will run. A combinational loop has no register to hold a definite value, so its output may
+oscillate or settle unpredictably. The model reports `x` instead of guessing.
+
+<Callout kind="assumption">
+This is an invented fabric with 21 switches. It is not AMD’s switch matrix, and nothing here is place-and-route software. Real
+devices have vastly more routing, chosen by tools, and every route adds delay. The model has no delay at all.
+</Callout>

@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { clockEdge, registerNext, registerStart, setInputs, type Bit } from '../models/clock'
+import { clockEdge, registerNext, registerStart, setInputs, type RegisterColumn } from '../models/clock'
+import { BitBox } from './BitBox'
 import { ClockControls } from './ClockControls'
+import { Experiment } from './Experiment'
 import { Waveform } from './Waveform'
 
 const MAX_EDGES = 10
@@ -9,27 +11,16 @@ const MAX_EDGES = 10
 export function RegisterDemo() {
   const [columns, setColumns] = useState([registerStart])
   const now = columns[columns.length - 1]!
-  const bit = (name: 'rst' | 'en') => (
-    <label className="inline-option">
-      <input
-        type="checkbox"
-        checked={now[name] === 1}
-        onChange={(e) => setColumns(setInputs(columns, { [name]: (e.target.checked ? 1 : 0) as Bit }))}
-      />{' '}
-      {name} = {now[name]}
-    </label>
-  )
+  const change = (inputs: Partial<RegisterColumn>) => setColumns(setInputs(columns, inputs))
   return (
-    <section className="panel" aria-label="Register experiment">
-      <p className="panel-title">Experiment: register with clock enable</p>
-      <p className="meta">Conceptual model in JavaScript. No HDL is being simulated.</p>
+    <Experiment title="Register with clock enable">
       <p>Set the inputs, then step. Changing an input does nothing to q until the next edge.</p>
       <div>
-        {bit('rst')}
-        {bit('en')}
+        <BitBox name="rst" value={now.rst} onChange={(rst) => change({ rst })} />
+        <BitBox name="en" value={now.en} onChange={(en) => change({ en })} />
         <label className="inline-option">
           d ={' '}
-          <select value={now.d} onChange={(e) => setColumns(setInputs(columns, { d: Number(e.target.value) }))}>
+          <select value={now.d} onChange={(e) => change({ d: Number(e.target.value) })}>
             {Array.from({ length: 16 }, (_, v) => (
               <option key={v}>{v}</option>
             ))}
@@ -51,6 +42,6 @@ export function RegisterDemo() {
           { name: 'q[3:0]', values: columns.map((c) => c.q), type: 'bus' },
         ]}
       />
-    </section>
+    </Experiment>
   )
 }
