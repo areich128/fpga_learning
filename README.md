@@ -3,7 +3,8 @@
 A self-paced, interactive FPGA engineering course for engineers who know basic digital logic. See
 [COURSE_SPEC.md](COURSE_SPEC.md) for the curriculum.
 
-**Status:** the website framework and learning components are in place, with two introductory lessons. Module 1 lessons are planned, not written.
+**Status:** the website framework and learning components are in place, with two introductory lessons,
+five architecture experiments and Lab 01. Module 1 lessons are planned, not written.
 
 ## Run it on Windows
 

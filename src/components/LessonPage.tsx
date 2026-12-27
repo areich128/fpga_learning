@@ -12,11 +12,16 @@ import { Checklist } from './Checklist'
 import { CodeBlock, CodeFile } from './CodeBlock'
 import { CompetencyCheck } from './CompetencyCheck'
 import { Hint, Hints, Solution } from './Reveal'
+import { DotProductDemo } from './DotProductDemo'
+import { FabricDemo } from './FabricDemo'
 import { LabSpec } from './LabSpec'
+import { LutDemo } from './LutDemo'
+import { PipelineDemo, StageDelayDemo } from './PipelineDemo'
 import { PredictionWorksheet } from './PredictionWorksheet'
 import { Quiz } from './Quiz'
 import { RegisterDemo } from './RegisterDemo'
 import { Scratchpad } from './Scratchpad'
+import { ThroughputDemo } from './ThroughputDemo'
 import { Waveform } from './Waveform'
 
 /** Everything lessons can use without importing it. */
@@ -26,14 +31,20 @@ const mdxComponents: MDXComponents = {
   Checklist,
   CodeFile,
   CompetencyCheck,
+  DotProductDemo,
+  FabricDemo,
   Hint,
   Hints,
   LabSpec,
+  LutDemo,
+  PipelineDemo,
   PredictionWorksheet,
   Quiz,
   RegisterDemo,
   Scratchpad,
   Solution,
+  StageDelayDemo,
+  ThroughputDemo,
   Waveform,
   pre: CodeBlock,
   // Wide content scrolls inside its own box, which must be reachable by keyboard.

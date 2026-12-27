@@ -1,0 +1,51 @@
+**Objective:** tell latency, initiation interval and clock period apart.
+
+Tokens T1, T2 and so on stand for pieces of work. Each has a valid bit that travels with it. A gap between tokens is a
+**bubble**, shown as “–”.
+
+<PredictionWorksheet
+  id="pipeline"
+  prompts={[
+    { id: 'latency', label: 'T1 is sampled at edge 1. After which edge is it in stage 3?' },
+    { id: 'interval', label: 'How many edges after T1 can T2 be sampled?' },
+    { id: 'reset', label: 'All stages are full, and one edge samples rst = 1. How many tokens survive?' },
+  ]}
+>
+
+- After **edge 3**: stage 1 after edge 1, stage 2 after edge 2, stage 3 after edge 3.
+- **One.** That is the initiation interval. Three tokens are in progress at once.
+- **None.** Reset clears every valid bit, and the token offered at that edge is not accepted either.
+
+</PredictionWorksheet>
+
+Fill the pipeline, turn `in_valid` off for one edge to create a bubble, and follow it through. Then reset the pipeline
+while it is full.
+
+<PipelineDemo />
+
+All registers change together. In SystemVerilog, nonblocking assignments express this: every right-hand side is read
+before any register is updated.
+
+```sv
+always_ff @(posedge clk) begin
+  stage1 <= in;
+  stage2 <= stage1;  // the value stage1 held before this edge
+  stage3 <= stage2;
+end
+```
+
+### Why add registers?
+
+The clock period must cover the slowest path between two registers. Dividing a long path into stages shortens it. Before
+changing anything, predict whether three stages make results arrive three times as often.
+
+<StageDelayDemo />
+
+**What to take away.** With the starting delays, results arrive about 2.3 times as often, not 3 times, because the slowest
+stage and the register overhead limit the gain. Each result also takes *longer* from input to output, 13.5 ns and not
+10.5 ns. Pipelining improves throughput, not the delay of a single item.
+
+<Callout kind="assumption">
+Real delays depend on the device, placement and routing, and come from static timing analysis. This model ignores clock
+skew, and has no stalls. Hidden data in an invalid stage is shown as “–”; real data registers would still hold old bits.
+</Callout>

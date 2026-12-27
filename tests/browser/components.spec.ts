@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 test.beforeEach(({ page }) => page.goto('#/lesson/0.2'))
 
-const demo = (page: Page) => page.getByRole('region', { name: 'Register experiment' })
+const demo = (page: Page) => page.getByRole('region', { name: 'Experiment: Register with clock enable' })
 
 /** Reads one row of the demo's table: the text equivalent of its waveform. */
 async function row(page: Page, name: string) {
@@ -41,7 +41,7 @@ test('a multiple-choice quiz accepts several choices', async ({ page }) => {
 })
 
 test('a worksheet hides its answer until every prediction is written, and saves them', async ({ page }) => {
-  const sheet = page.getByRole('region', { name: 'Prediction worksheet' })
+  const sheet = page.getByRole('group', { name: 'Prediction worksheet' })
   const compare = sheet.getByRole('button', { name: 'Compare with the worked answer' })
   const boxes = sheet.getByRole('textbox')
   await boxes.nth(0).fill('x')
@@ -60,7 +60,7 @@ test('a worksheet hides its answer until every prediction is written, and saves 
 })
 
 test('hints appear one at a time and the solution starts concealed', async ({ page }) => {
-  const hints = page.getByRole('region', { name: 'Hints' })
+  const hints = page.getByRole('group', { name: 'Hints' })
   await expect(hints.getByRole('listitem')).toHaveCount(0)
   await hints.getByRole('button', { name: 'Show hint 1 of 3' }).click()
   await expect(hints.getByRole('listitem')).toHaveCount(1)
