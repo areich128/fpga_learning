@@ -343,3 +343,166 @@ th {
     display: block;
   }
 }
+
+/* Learning components */
+
+.panel {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.panel fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset.panel {
+  min-width: 0;
+}
+
+/* Keep the title inside the border. */
+fieldset.panel > legend {
+  float: left;
+  width: 100%;
+}
+
+fieldset.panel > legend + * {
+  clear: both;
+}
+
+.panel legend,
+.panel-title,
+dt {
+  font-family: var(--sans);
+  font-weight: 650;
+}
+
+.panel-title {
+  margin: 0 0 0.5rem;
+}
+
+.panel > ol:empty {
+  display: none;
+}
+
+.option {
+  display: block;
+  padding: 0.35rem 0;
+}
+
+.inline-option {
+  display: inline-block;
+  padding: 0.35rem 1.25rem 0.35rem 0;
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+input[type='text'],
+select,
+textarea {
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem var(--sans);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  font: 0.92rem/1.5 var(--mono);
+  font-variant-ligatures: none;
+}
+
+.buttons,
+.code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.code {
+  margin: 1.2rem 0;
+}
+
+.code pre {
+  margin: 0.4rem 0 0;
+}
+
+.code-bar > code {
+  margin-right: auto;
+}
+
+dd {
+  margin: 0 0 0.7rem;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  font-size: 0.95rem;
+}
+
+svg text {
+  fill: var(--text);
+  font: 14px var(--sans);
+}
+
+.waveform svg {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.waveform svg text {
+  font-family: var(--mono);
+}
+
+.waveform path,
+.diagram path,
+.diagram rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+
+.waveform path.unknown {
+  stroke: var(--warn);
+  stroke-dasharray: 4 3;
+}
+
+.waveform .edge {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.diagram rect {
+  fill: var(--panel);
+  stroke: var(--text);
+}
+
+.diagram path {
+  stroke: var(--text);
+}
+
+.diagram path.arrowhead {
+  fill: var(--text);
+  stroke: none;
+}

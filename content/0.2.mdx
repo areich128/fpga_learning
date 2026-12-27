@@ -1,0 +1,201 @@
+export const counterStarter = `module counter (
+  input  logic       clk,
+  input  logic       rst,
+  input  logic       en,
+  output logic [3:0] count
+);
+  // TODO: on each rising edge, reset, count or hold
+endmodule
+`
+
+This lesson uses one small circuit to try every kind of tool in the course: a 4-bit register with a clock enable and a
+synchronous reset.
+
+<BlockDiagram
+  title="Register with clock enable"
+  description="A multiplexer selects d when en is 1 and the present q when en is 0. Its output goes to the register, whose output q feeds back to the multiplexer. The clock and reset are not drawn."
+  blocks={[
+    { id: 'd', label: 'input d', x: 10, y: 20 },
+    { id: 'mux', label: 'mux (en)', x: 190, y: 20 },
+    { id: 'reg', label: 'register', x: 370, y: 20 },
+    { id: 'q', label: 'output q', x: 550, y: 20 },
+  ]}
+  wires={[
+    { from: 'd', to: 'mux' },
+    { from: 'mux', to: 'reg' },
+    { from: 'reg', to: 'q' },
+    { from: 'reg', to: 'mux', label: 'hold path' },
+  ]}
+/>
+
+<Callout kind="note">
+The drawing shows behavior. Many FPGA flip-flops have a dedicated clock-enable input, so the tools often need no
+separate multiplexer. AMD 7 Series is one example (UG474, Storage Elements, Control Signals).
+</Callout>
+
+## Predict
+
+Start with `q` unknown, and hold `rst = 0`, `en = 1`, `d = 5`.
+
+<PredictionWorksheet
+  id="register"
+  prompts={[
+    { id: 'first', label: 'What is q just before edge 1?' },
+    { id: 'after', label: 'What is q just after edge 1?' },
+    { id: 'hold', label: 'Next, en becomes 0 and d becomes 9. What is q after edge 2?' },
+  ]}
+>
+
+- Before edge 1, `q` is unknown (`x`). Setting `d` and `en` does nothing by itself.
+- After edge 1, `q` is 5, because the edge sampled `en = 1` and `d = 5`.
+- After edge 2, `q` is still 5. The edge sampled `en = 0`, so the register held its value.
+
+</PredictionWorksheet>
+
+## Experiment
+
+Repeat your prediction here. Then find out whether `rst` or `en` wins when both are 1.
+
+<RegisterDemo />
+
+<Callout kind="assumption">
+The model has ideal edges, no delays, and inputs that change only between edges. It ignores setup and hold time. `x`
+means “not known”; a real flip-flop always settles to 0 or 1, and many FPGAs load a defined starting value during
+configuration.
+</Callout>
+
+<Quiz
+  question="rst and en are both 1 at a rising edge, and d is 9. What happens to q?"
+  options={[
+    { text: 'It becomes 9', feedback: 'That would need the enable to be tested before the reset. Look at the order in the code below.' },
+    { text: 'It becomes 0', correct: true, feedback: 'The reset is tested first, so the enable is never considered.' },
+    { text: 'It keeps its value', feedback: 'Holding happens only when neither condition is true.' },
+  ]}
+>
+
+Reset priority comes from the `if … else if` order. It is a design choice, not a law.
+
+</Quiz>
+
+<Quiz
+  multiple
+  question="Which of these change q immediately, without waiting for a clock edge?"
+  options={[
+    { text: 'Changing d', feedback: 'The register looks at d only at a rising edge.' },
+    { text: 'Raising the synchronous reset', feedback: 'Synchronous means that it, too, is sampled at the edge.' },
+    { text: 'None of the inputs in this circuit', correct: true, feedback: 'Every update to q happens at a rising edge.' },
+  ]}
+/>
+
+## Implement
+
+<CodeFile name="enabled_register.sv">
+
+```sv
+module enabled_register (
+  input  logic       clk,
+  input  logic       rst,  // synchronous, active high
+  input  logic       en,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff @(posedge clk) begin
+    if (rst)     q <= 4'd0;
+    else if (en) q <= d;
+  end
+endmodule
+```
+
+</CodeFile>
+
+None of the code in this lesson has been run in an HDL simulator yet.
+
+A 4-bit counter with an enable is a small step from here.
+
+<Scratchpad
+  id="counter"
+  label="Write a 4-bit counter with enable"
+  name="counter.sv"
+  starter={counterStarter}
+/>
+
+<Hints>
+  <Hint>Which signal should the counter load in place of `d`?</Hint>
+  <Hint>The next value depends on the present value, so `count` appears on both sides of the assignment.</Hint>
+  <Hint>Adding 1 to 15 gives 16, which needs five bits. Decide what should happen to the extra bit.</Hint>
+</Hints>
+
+<Solution>
+
+```sv
+always_ff @(posedge clk) begin
+  if (rst)     count <= 4'd0;
+  else if (en) count <= count + 4'd1;  // wraps from 15 to 0
+end
+```
+
+The assignment keeps the low four bits, so the count wraps.
+
+</Solution>
+
+## Verify and debug
+
+Labs always state their requirements in this form. This one is an example for the counter.
+
+<LabSpec
+  interfaces="Inputs clk, rst and en; output count[3:0]. There is no handshake."
+  inputs="Inputs change only between rising edges."
+  clockReset="Rising edge of clk. rst is synchronous and active high; count is 0 after an edge that samples it."
+  widths="Unsigned 4 bits, wrapping from 15 to 0."
+  latency="An edge that samples en = 1 updates count at that same edge. One count is possible per cycle."
+  verification="Check reset, hold, counting, wrapping, and reset while enabled."
+  deliverables="counter.sv and a self-checking testbench."
+/>
+
+A colleague’s counter should have wrapped. Here is its waveform:
+
+<Waveform
+  title="Faulty counter"
+  signals={[
+    { name: 'rst', values: [0, 0, 0, 0, 0] },
+    { name: 'en', values: [1, 1, 1, 1, 1] },
+    { name: 'count', values: [13, 14, 15, 15, 15], type: 'bus' },
+  ]}
+/>
+
+<Quiz
+  question="Which description fits this waveform?"
+  options={[
+    { text: 'The enable is low after edge 2', feedback: 'Read the en row again: what value does edge 3 sample?' },
+    { text: 'The counter stops at its largest value', correct: true, feedback: 'Edges 3 and 4 both sample en = 1 and count = 15, yet count stays at 15.' },
+    { text: 'The reset is stuck active', feedback: 'A synchronous reset would have forced count to 0.' },
+  ]}
+>
+
+The design saturates where the specification says to wrap. Both are valid circuits, which is why a specification has
+to state overflow behavior.
+
+</Quiz>
+
+## Demonstrate competency
+
+<Checklist
+  id="tools"
+  title="Before you move on"
+  items={[
+    { id: 'predicted', text: 'I wrote my predictions before running the experiment' },
+    { id: 'priority', text: 'I tested rst and en together' },
+    { id: 'hold', text: 'I saw the register hold a value while d changed' },
+  ]}
+/>
+
+<CompetencyCheck
+  id="skills"
+  skills={[
+    { id: 'edges', text: 'Say which waveform column a given edge samples' },
+    { id: 'enable', text: 'Explain what a clock enable does and does not do' },
+  ]}
+/>
+
+Predictions, scratchpad text, checklists and competency ratings are saved in this browser. Quiz answers, hints and
+experiments start fresh each time, so you can retry them.

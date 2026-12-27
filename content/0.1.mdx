@@ -5,13 +5,17 @@ The order matters. Writing down a guess first shows you where your picture of th
 the part worth fixing.
 
 Try one now. A small FPGA block called a *lookup table* (LUT) stores one output bit for every combination of its
-inputs. How many stored bits does a 6-input LUT need?
+inputs.
+
+<PredictionWorksheet id="lut-bits" prompts={[{ id: 'bits', label: 'How many stored bits does a 6-input LUT need?', unit: 'bits' }]}>
 
 Each input doubles the number of combinations, so a $k$-input LUT stores
 
 $$
 N_{\text{bits}} = 2^{k}, \qquad 2^{6} = 64 \text{ bits.}
 $$
+
+</PredictionWorksheet>
 
 ## Read code as hardware
 
