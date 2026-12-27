@@ -1,0 +1,61 @@
+## Predict before you look
+
+Each module moves through six steps: **predict, experiment, implement, verify, debug, demonstrate competency**.
+The order matters. Writing down a guess first shows you where your picture of the hardware is wrong, and that is
+the part worth fixing.
+
+Try one now. A small FPGA block called a *lookup table* (LUT) stores one output bit for every combination of its
+inputs. How many stored bits does a 6-input LUT need?
+
+Each input doubles the number of combinations, so a $k$-input LUT stores
+
+$$
+N_{\text{bits}} = 2^{k}, \qquad 2^{6} = 64 \text{ bits.}
+$$
+
+## Read code as hardware
+
+Examples use SystemVerilog. This one describes a register with a clock enable:
+
+```sv
+module enabled_register (
+  input  logic       clk,
+  input  logic       rst,  // synchronous, active high
+  input  logic       en,
+  input  logic [7:0] d,
+  output logic [7:0] q
+);
+  always_ff @(posedge clk) begin
+    if (rst)     q <= 8'd0;
+    else if (en) q <= d;   // otherwise q keeps its value
+  end
+endmodule
+```
+
+It is not a list of steps. It describes eight flip-flops that all update together at each rising clock edge.
+
+<Callout kind="mistake">
+Reading `if (en)` as “run this when `en` changes”. The register looks at `en` only at a rising edge of `clk`.
+</Callout>
+
+## Know what a result proves
+
+This course labels every result with the strongest evidence actually obtained.
+
+| Level | What it means |
+|---|---|
+| Conceptual | A teaching model or hand calculation; no HDL was run |
+| Simulated | An HDL simulator ran the RTL |
+| Synthesized | A tool mapped the RTL to resources; timing is an estimate |
+| Implemented | Placed and routed, with post-route timing |
+| Physically tested | Observed on real hardware |
+
+<Callout kind="assumption">
+Interactive experiments on this site are conceptual. They run in JavaScript and do not simulate HDL, synthesize it
+or analyze its timing.
+</Callout>
+
+## Keep your work
+
+Your answers and progress stay in this browser only. Clearing the site’s data deletes them, and they do not follow
+you to another device. You can export a copy from [Your progress and data](#/progress).
