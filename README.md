@@ -3,7 +3,7 @@
 A self-paced, interactive FPGA engineering course for engineers who know basic digital logic. See
 [COURSE_SPEC.md](COURSE_SPEC.md) for the curriculum.
 
-**Status:** the website framework is in place. Module 1 lessons are planned, not written.
+**Status:** the website framework and learning components are in place, with two introductory lessons. Module 1 lessons are planned, not written.
 
 ## Run it on Windows
 
@@ -39,5 +39,6 @@ Deployment is manual. In the repository settings, set **Pages → Source** to **
 
 ## Contribute
 
-Read [AGENTS.md](AGENTS.md), then [content/README.md](content/README.md) to write a lesson. Report problems and
+Read [AGENTS.md](AGENTS.md), then [content/README.md](content/README.md) to write a lesson and the
+[component guide](src/components/README.md) for interactive tools. Report problems and
 feedback in [GitHub issues](https://github.com/areich128/fpga_learning/issues).

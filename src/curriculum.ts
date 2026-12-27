@@ -28,6 +28,16 @@ export const modules: Module[] = [
           'Back up and restore your saved progress',
         ],
       },
+      {
+        id: '0.2',
+        title: 'Using the interactive tools',
+        minutes: 15,
+        objectives: [
+          'Step a clocked model and read its waveform using the course’s edge numbering',
+          'Predict the output of a register with a clock enable and synchronous reset',
+          'Use worksheets, hints, quizzes and checklists, and know which of them are saved',
+        ],
+      },
     ],
   },
   {

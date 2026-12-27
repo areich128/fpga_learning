@@ -36,11 +36,11 @@ export function parseProgress(text: string): Progress {
   return { version, completed: [...new Set(completed)], entries: { ...entries } }
 }
 
-/** Saves an entry. An empty string or `false` removes it, so clearing an answer leaves no trace. */
-export function withEntry(p: Progress, key: string, value: Entry): Progress {
+/** Saves an entry, or removes it when the value is undefined. */
+export function withEntry(p: Progress, key: string, value: Entry | undefined): Progress {
   const entries = { ...p.entries }
-  if (value) entries[key] = value
-  else delete entries[key]
+  if (value === undefined) delete entries[key]
+  else entries[key] = value
   return { ...p, entries }
 }
 

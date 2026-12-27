@@ -5,13 +5,38 @@ import { availableLessons, lessonContent } from '../lessons'
 import { withCompleted } from '../progress'
 import { updateProgress, useProgress } from '../progressStore'
 import { lessonHref } from '../router'
+import { LessonId } from '../useEntry'
+import { BlockDiagram } from './BlockDiagram'
 import { Callout } from './Callout'
+import { Checklist } from './Checklist'
+import { CodeBlock, CodeFile } from './CodeBlock'
+import { CompetencyCheck } from './CompetencyCheck'
+import { Hint, Hints, Solution } from './Reveal'
+import { LabSpec } from './LabSpec'
+import { PredictionWorksheet } from './PredictionWorksheet'
+import { Quiz } from './Quiz'
+import { RegisterDemo } from './RegisterDemo'
+import { Scratchpad } from './Scratchpad'
+import { Waveform } from './Waveform'
 
 /** Everything lessons can use without importing it. */
 const mdxComponents: MDXComponents = {
+  BlockDiagram,
   Callout,
+  Checklist,
+  CodeFile,
+  CompetencyCheck,
+  Hint,
+  Hints,
+  LabSpec,
+  PredictionWorksheet,
+  Quiz,
+  RegisterDemo,
+  Scratchpad,
+  Solution,
+  Waveform,
+  pre: CodeBlock,
   // Wide content scrolls inside its own box, which must be reachable by keyboard.
-  pre: (props) => <pre tabIndex={0} {...props} />,
   table: (props) => (
     <div className="scroll" tabIndex={0} role="region" aria-label="Table">
       <table {...props} />
@@ -54,7 +79,7 @@ export function LessonPage({ id }: { id: string }) {
           </ul>
         </section>
       )}
-      {createElement(content, { components: mdxComponents })}
+      <LessonId.Provider value={id}>{createElement(content, { components: mdxComponents })}</LessonId.Provider>
       <label className="complete">
         <input
           type="checkbox"

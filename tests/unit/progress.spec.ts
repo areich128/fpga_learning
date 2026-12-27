@@ -18,8 +18,9 @@ test('completing twice records one completion', () => {
 
 test('clearing an entry removes it, and the original is not changed', () => {
   const saved = withEntry(withEntry(emptyProgress, 'a/x', 'text'), 'a/y', true)
-  expect(withEntry(saved, 'a/x', '').entries).toEqual({ 'a/y': true })
-  expect(withEntry(saved, 'a/y', false).entries).toEqual({ 'a/x': 'text' })
+  expect(withEntry(saved, 'a/x', undefined).entries).toEqual({ 'a/y': true })
+  expect(withEntry(saved, 'a/y', undefined).entries).toEqual({ 'a/x': 'text' })
+  expect(withEntry(saved, 'a/x', '').entries).toEqual({ 'a/x': '', 'a/y': true })
   expect(saved.entries).toEqual({ 'a/x': 'text', 'a/y': true })
   expect(emptyProgress.entries).toEqual({})
 })

@@ -44,9 +44,12 @@ test('every internal link leads to a real page', async ({ page }) => {
 
 test('the sample lesson shows equations, highlighted code and a component', async ({ page }) => {
   await page.goto('#/lesson/0.1')
+  await expect(page.locator('.katex-display')).toHaveCount(0) // The answer waits for a prediction.
+  await page.getByRole('textbox').fill('64')
+  await page.getByRole('button', { name: 'Compare with the worked answer' }).click()
   await expect(page.locator('.katex-display')).toBeVisible()
   await expect(page.locator('pre .hljs-keyword').first()).toBeVisible()
-  await expect(page.getByText('Common mistake')).toBeVisible()
+  await expect(page.getByText('Common mistake', { exact: true })).toBeVisible()
 })
 
 test('direct links, refresh, and back and forward work', async ({ page }) => {

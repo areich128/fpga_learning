@@ -11,6 +11,6 @@
 | Inline or display math | `$2^k$`, or `$$` on its own lines |
 | Highlighted code | A fenced block marked `sv` |
 | A link to another lesson | `[LUTs](#/lesson/1.2)` |
-| A component | Its tag, with no import. Available components are listed in `src/components/LessonPage.tsx` |
+| A component | Its tag, with no import. See the [component guide](../src/components/README.md) |
 
 IDs are permanent because saved progress uses them. Teaching rules are in [AGENTS.md](../AGENTS.md).
